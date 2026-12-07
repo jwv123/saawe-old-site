@@ -1,9 +1,19 @@
 # PayFast ITN → n8n webhook (future addition)
 
-The Donate form on `/contribute/` (and `/af/contribute/`) posts to Payfast's
-classic hosted payment page (`https://www.payfast.co.za/eng/process`). Today
-`notify_url` points at the site homepage, so **nobody verifies or records
-payments server-side** — confirmations exist only as Payfast transaction
+The Donate form on `/contribute/` (and `/af/contribute/`) posts to the Vercel
+function `api/donate.js`, which builds the merchant payload, signs it
+(computes the Payfast MD5 signature with the passphrase) and auto-submits the
+signed form to Payfast's hosted payment page. This is required because a
+passphrase is now set on the Payfast account (2026-12) and Payfast rejects
+unsigned `/eng/process` payment requests — a passphrase also means all future
+ITN notifications arrive signed as described below. `api/donate.js` and the
+`PAYFAST_*` Vercel env vars (`PAYFAST_MERCHANT_ID`, `PAYFAST_MERCHANT_KEY`,
+`PAYFAST_PASSPHRASE`) were set up when the merchant key was rotated 2026-12.
+Originally the form
+posted directly to Payfast's
+classic hosted payment page (`https://www.payfast.co.za/eng/process`) and
+`notify_url` pointed at the site homepage, so nobody verified or recorded
+payments server-side — confirmations exist only as Payfast transaction
 emails and on the Payfast dashboard. This doc describes adding an n8n webhook
 as the `notify_url` so every payment is confirmed and logged. (The contact-form
 webhook that previously followed this pattern was retired 2026-11 — contact
@@ -64,7 +74,9 @@ for troubleshooting.
 
 ## Checklist when implementing
 
-- [ ] Set a passphrase (security key) in the Payfast merchant portal and note it.
+- [x] Passphrase (security key) set in the Payfast merchant portal (2026-12);
+      stored as the `PAYFAST_PASSPHRASE` Vercel env var — also used by
+      `api/donate.js` to sign payment requests.
 - [ ] Add the `/webhook/saawe-itn` (or similar) webhook in n8n; test with the
       sandbox host `https://sandbox.payfast.co.za/eng/process` and the sandbox
       `merchant_id=10000100, merchant_key=46f0cd694581a` first — point
@@ -78,8 +90,8 @@ for troubleshooting.
       once a passphrase is set in the portal, Payfast signs *all* notifications
       with it — old flows without the passphrase check must be updated together.
 
-Note: adding `custom_str1` (e.g. `value="en"` / `value="af"`) is a free
-one-line addition to each form if language tagging is wanted later.
+Note: adding `custom_str1` (e.g. `value="en"` / `value="af"`) — done: both
+forms now send it and `api/donate.js` includes it in the signature payload.
 
 Sources: https://developers.payfast.co.za/docs (ITN / notification reference,
 signature generation, hosted-page form integration).

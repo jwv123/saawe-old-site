@@ -264,12 +264,8 @@ a,abbr,acronym,address,applet,b,big,blockquote,body,center,cite,code,dd,del,dfn,
 				<div class="et_pb_code_inner">To pay us by credit card or Instant EFT, please complete the following form. Our online credit card and Instant EFT payments are processed by <a href="http://www.payfast.co.za" target="_blank" rel="noopener noreferrer">Payfast</a>.<!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–--> Payfast is a secure payment service, similar to Paypal. <!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->If you have never used Payfast before, you will be guided to set up your free account during the payment process. <!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->Click <strong><a href="https://www.payfast.co.za/b/std/security" target="_blank" rel="noopener noreferrer">here</a></strong> to read more about Payfast.<!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->   
 
 
-<form id="frmPay" action="https://www.payfast.co.za/eng/process" method="post" name="frmPay">
-<input name="merchant_key" type="hidden" value="00u9wt8e9wriv" /> 
-<input name="merchant_id" type="hidden" value="10579164" /> 
-<input name="return_url" type="hidden" value="https://www.saawe.org.za/" />
-<input name="cancel_url" type="hidden" value="https://www.saawe.org.za/" />
-<input name="notify_url" type="hidden" value="https://www.saawe.org.za/" />
+<form id="frmPay" action="/api/donate" method="post" name="frmPay">
+<input name="custom_str1" type="hidden" value="en" />
 <!-- Payer Details --> 
 <br />Name:<!--–- [et_pb_br_holder] -–--> <input name="name_first" type="text" value="" /> Surname:<!--–- [et_pb_br_holder] -–--> <input name="name_last" type="text" value="" /><br /><br />E-mail Address:<!--–- [et_pb_br_holder] -–--> <input name="email_address" type="text" value="" /><br /><br />Amount:<!--–- [et_pb_br_holder] -–--> <!-- Transaction Details --> <input name="amount" type="text" value="0.00" />
 <!--–- [et_pb_br_holder] -–--><br /><br />Reference:

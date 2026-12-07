@@ -264,12 +264,8 @@ a,abbr,acronym,address,applet,b,big,blockquote,body,center,cite,code,dd,del,dfn,
 				<div class="et_pb_code_inner">Om 'n donasie per Instant EFT te maak, vul asseblief die onderstaande vorm in. Ons kredietkaart en Instant EFT betalings word deur Payfast geprossesseer. <a href="http://www.payfast.co.za" target="_blank" rel="noopener noreferrer">Payfast</a>.<!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–--> Payfast is a veilige betaaldiens soos Paypal. <!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->As jy nog nooit vantevore Payfast gebruik het nie, sal jy tydens die betaalproses gelei word om jou gratis rekening op te stel. <!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->Kliek <strong><a href="https://www.payfast.co.za/b/std/security" target="_blank" rel="noopener noreferrer">hier</a></strong> om meer oor Payfast te lees.<!--–- [et_pb_br_holder] -–--><!--–- [et_pb_br_holder] -–-->   
 
 
-<form id="frmPay" action="https://www.payfast.co.za/eng/process" method="post" name="frmPay" data-trp-original-action="https://www.payfast.co.za/eng/process">
-<input name="merchant_key" type="hidden" value="00u9wt8e9wriv" /> 
-<input name="merchant_id" type="hidden" value="10579164" /> 
-<input name="return_url" type="hidden" value="https://www.saawe.org.za/" />
-<input name="cancel_url" type="hidden" value="https://www.saawe.org.za/" />
-<input name="notify_url" type="hidden" value="https://www.saawe.org.za/" />
+<form id="frmPay" action="/api/donate" method="post" name="frmPay" data-trp-original-action="/api/donate">
+<input name="custom_str1" type="hidden" value="af" />
 <!-- Payer Details --> 
 <br />Naam:<!--–- [et_pb_br_holder] -–--> <input name="name_first" type="text" value="" /> Van<!--–- [et_pb_br_holder] -–--> <input name="name_last" type="text" value="" /><br /><br />E-pos Adres:<!--–- [et_pb_br_holder] -–--> <input name="email_address" type="text" value="" /><br /><br />Bedrag:<!--–- [et_pb_br_holder] -–--> <!-- Transaction Details --> <input name="amount" type="text" value="0.00" />
 <!--–- [et_pb_br_holder] -–--><br /><br />Verwysing:
